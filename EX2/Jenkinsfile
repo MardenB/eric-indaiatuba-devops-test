@@ -1,0 +1,41 @@
+// Jenkinsfile (Declarative Pipeline)
+// This pipeline is broken! It has scoping and logic issues preventing it from
+// dynamically creating matrix stages based on config.json.
+
+def pipelineConfig
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Init') {
+            steps {
+                script {
+                    // Attempt to load the JSON file
+                    def configText = readFile('config.json')
+                    pipelineConfig = readJSON text: configText
+                    echo "Config loaded for ${pipelineConfig.deploy_targets.size()} targets."
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building application..."
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                script {
+                    for (int i = 0; i < pipelineConfig.deploy_targets.size(); i++) {
+                        def target = pipelineConfig.deploy_targets[i]
+                        echo "Deploying to ${target.region} - ${target.environment} on cluster ${target.cluster}"
+                        // simulated deploy
+                        sleep 1
+                    }
+                }
+            }
+        }
+    }
+}

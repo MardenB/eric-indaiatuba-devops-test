@@ -1,0 +1,10 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: deploy-run
+spec:
+  pipelineRef:
+    name: dynamic-deploy-pipeline
+  params:
+    - name: timeoutParam
+      value: "15m"

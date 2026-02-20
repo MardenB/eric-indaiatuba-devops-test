@@ -1,39 +1,32 @@
-## Shell Script and Docker Automation Task
+# EX2: CI/CD Pipeline Construction (Jenkins, Tekton, or GitLab)
 
-### 1) Setup
+## Objective
+This exercise evaluates your proficiency with modern CI/CD pipelines, specifically handling dynamic stage generation, looping constructs, and scoping.
 
-For this task, you will need a gmail account. Create one in case you don't have.
-After your gmail account is created, you will need to generate an App Password to enable the provided script to send an e-mail. Remember, this key should only be used for tests, and should not be commited to your repository! Although the generated password is encrypted, you should not make this key public. Use this only for testing. 
-[Link to guide](https://support.google.com/accounts/answer/185833?visit_id=637885811456670765-2473021700&p=InvalidSecondFactor&rd=1) to generate your App Password.
+## Scenario
+You must implement a pipeline that reads a configuration file (`config.json`) and deploys an application to multiple targets simultaneously. 
 
-### 2) The Script
+You have the choice of completing **ONE** of the following options:
 
-Create a shell script that will download the image ```lucasgaspar95/python-email-sender:latest``` available in docker hub, run a container, run a few commands inside this container, save comands output to a text file and run a existing python script inside the contianer.
-Inside this container you should run the bellow commands saving it's output to REPORT.txt
-   
- * RAM Memory information in GigaBytes
- * Working user information
- * Working directory name
- * Working directory space
- * Disk Space information
- * Sorted list of all environment variables
- * Recusive list all files and permissions from root direcoty
- * A list of the last 9 commands used
+### Option A: Jenkins (Repair & Enhance)
+The provided `Jenkinsfile` attempts to do this but is broken and inefficient.
+1.  **Fix Parsing**: Ensure `pipelineConfig` is correctly loaded.
+2.  **Dynamic Parallel Stages**: The current `Deploy` stage uses a basic `for` loop inside a script block, which runs sequentially. You must rewrite the `Deploy` stage to generate *proper* dynamic parallel stages based on the `deploy_targets` array in `config.json`. Each target must be its own visible stage in the Jenkins UI.
+3.  **Timeout**: Apply a `global_timeout_minutes` from `config.json` to the entire pipeline.
+4.  **Error Handling**: Add a `post` section.
 
-The provided script expects specific environment variables, they should be set in the command to run the container. The need environment variables are:
- * EMAIL_SENDER
- * EMAIL_RECIEVER
- * SENDER_KEY    **(This is the key generated in the setup step)**
- * REPORT_PATH  **(This is the file were the commands output should be stored)**
+### Option B: GitLab CI (Repair & Enhance)
+The provided `.gitlab-ci.yml` attempts to read `config.json` but does not correctly implement the parallel execution loop for dynamic jobs.
+1.  **Dynamic Environments**: The current script tries to loop within a single job. You must fix it by utilizing GitLab CI features (like dynamic child pipelines via `trigger` or `parallel:matrix`) to deploy to all targets defined in `config.json` as separate, parallel GitLab jobs.
+2.  **Timeout**: The current job-level timeout is hardcoded. Ensure the global sequence respects the `global_timeout_minutes` from `config.json`.
 
-To run the provided script, just run:
+### Option C: Tekton (Repair & Enhance)
+The provided `tekton/` directory contains a broken `pipeline.yaml` and `pipelinerun.yaml`.
+1.  **Iterative Deployment**: The current `pipeline.yaml` only executes a single hardcoded task. Construct or modify the Tekton Pipeline so that it can iterate over the targets dynamically read from `config.json`. You may use Tekton Custom Tasks (like `cel` or `foreach` if available in your assumed cluster) or standard matrix pipelines to simulate parallel multi-cluster deployment.
+2.  **Parameter Passing**: Fix the broken parameter passing from the PipelineRun to the tasks.
 
-``` python email-sender.py ```
+## Deliverables
+1. **Choose ONE option** and provide the fully functioning pipeline file(s) for that choice.
+2. Ensure you do not hardcode the regions or environments; they must be dynamic based on the shape of `config.json`.
 
-### 3) Summary
-
-You should create a shell script, that automates the commands inside a container, this script should download an image, run a container, execute some commands in the container, save the commands output into a file, and run the provided script. As a result, you should get an e-mail with the content inside the text file were the commands outputs are saved. 
-
-### Deliverables
-  * A shell script that download the image,performs all commands listed inside a container.
-  * The txt generated with command outputs.
+**Note:** Ensure your dynamic generation logic does not hardcode targets. It must scale dynamically if `config.json` gains 50 more deployment targets. Additionally, all dynamically generated CI/CD stage names or job names MUST be formatted exactly as `deployment-target-[REGION]-[ENVIRONMENT]` (e.g., `deployment-target-us-east-1-dev`).

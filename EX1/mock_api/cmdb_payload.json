@@ -1,0 +1,187 @@
+{
+    "export_date": "2023-10-27",
+    "system": "ServiceNow_Mock",
+    "virtual_machines": [
+        {
+            "vm_id": "i-0a1b2c3d4e5f6g7h8",
+            "hostname": "web-server-01.internal",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production",
+                "Owner": "team-alpha"
+            }
+        },
+        {
+            "vm_id": "i-11112222333344445",
+            "hostname": "db-server-01.internal",
+            "ram_gb": 16,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-55554444333322221",
+            "hostname": "orphaned-server.internal",
+            "ram_gb": 2,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Development"
+            }
+        },
+        {
+            "vm_id": "i-abc123def456abc12",
+            "hostname": "test-box",
+            "ram_gb": 2,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-001",
+            "hostname": "srv-001",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-002",
+            "hostname": "srv-002",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-003",
+            "hostname": "srv-003",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-004",
+            "hostname": "srv-004",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-005",
+            "hostname": "srv-005",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-006",
+            "hostname": "srv-006",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-007",
+            "hostname": "srv-007",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-008",
+            "hostname": "srv-008",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-009",
+            "hostname": "srv-009",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-010",
+            "hostname": "srv-010",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-011",
+            "hostname": "srv-011",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-012",
+            "hostname": "srv-012",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-013",
+            "hostname": "srv-013",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-014",
+            "hostname": "srv-014",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-015",
+            "hostname": "srv-015",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        },
+        {
+            "vm_id": "i-016",
+            "hostname": "srv-016",
+            "ram_gb": 4,
+            "status": "Active",
+            "metadata": {
+                "Environment": "Production"
+            }
+        }
+    ]
+}
