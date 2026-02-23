@@ -1,0 +1,5 @@
+version: "3.8"
+services:
+  logger:
+    build: .
+    command: [ "/bin/sh", "-c", "/app/crash.sh || tail -f /dev/null" ]

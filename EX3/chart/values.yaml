@@ -1,0 +1,26 @@
+replicaCount: 1
+
+image:
+  repository: my-repo/acme-webapp
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+# Specific custom configurations that the template struggles to loop through
+appConfig:
+  features:
+    - name: caching
+      enabled: true
+    - name: metrics
+      enabled: false
+
+resources: {}
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi

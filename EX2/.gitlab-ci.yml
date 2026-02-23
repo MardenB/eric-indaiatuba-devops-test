@@ -1,0 +1,38 @@
+# .gitlab-ci.yml
+# This pipeline is broken! It has logical issues preventing it from
+# dynamically creating parallel jobs based on config.json.
+
+image: alpine:latest
+
+stages:
+  - init
+  - build
+  - deploy
+
+default:
+  timeout: 10m
+
+read_config:
+  stage: init
+  script:
+    - apk add jq
+    - cat config.json
+    - echo "Validating config..."
+
+build_app:
+  stage: build
+  script:
+    - echo "Building application..."
+
+deploy_app:
+  stage: deploy
+  script:
+    - apk add jq
+    - |
+      for row in $(cat config.json | jq -r -c '.deploy_targets[]'); do
+          region=$(echo ${row} | jq -r '.region')
+          env=$(echo ${row} | jq -r '.environment')
+          cluster=$(echo ${row} | jq -r '.cluster')
+          echo "Deploying sequentially to ${region} - ${env} on cluster ${cluster}"
+          sleep 1
+      done

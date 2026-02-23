@@ -1,0 +1,15 @@
+{
+    "deploy_targets": [
+        {
+            "region": "us-east-1",
+            "environment": "dev",
+            "cluster": "alpha"
+        },
+        {
+            "region": "us-west-2",
+            "environment": "staging",
+            "cluster": "beta"
+        }
+    ],
+    "global_timeout_minutes": 30
+}

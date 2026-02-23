@@ -1,0 +1,282 @@
+{
+  "timestamp": "2023-10-27T10:00:00Z",
+  "region": "us-east-1",
+  "instances": [
+    {
+      "instance_id": "i-0a1b2c3d4e5f6g7h8",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Name",
+          "Value": "web-server-01"
+        },
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        },
+        {
+          "Key": "Owner",
+          "Value": "team-alpha"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-11112222333344445",
+      "type": "t3.large",
+      "region": "us-east-1",
+      "memory_mb": 8192,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Name",
+          "Value": "db-server-01"
+        },
+        {
+          "Key": "Environment",
+          "Value": "Staging"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-99998888777766665",
+      "type": "t2.micro",
+      "region": "us-east-1",
+      "memory_mb": 1024,
+      "state": "terminated",
+      "tags": [
+        {
+          "Key": "Name",
+          "Value": "old-cache"
+        },
+        {
+          "Key": "Status",
+          "Value": "Terminated"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-abc123def456abc12",
+      "type": "t3.small",
+      "region": "us-test-1",
+      "memory_mb": 2048,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Dev"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-001",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-002",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-003",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-004",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-005",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-006",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-007",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-008",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-009",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-010",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-011",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-012",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-013",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-014",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-015",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    },
+    {
+      "instance_id": "i-016",
+      "type": "t3.medium",
+      "region": "us-east-1",
+      "memory_mb": 4096,
+      "state": "running",
+      "tags": [
+        {
+          "Key": "Environment",
+          "Value": "Production"
+        }
+      ]
+    }
+  ]
+}
