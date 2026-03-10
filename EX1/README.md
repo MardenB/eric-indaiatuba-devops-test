@@ -21,7 +21,7 @@ The provided script `reconcile.py` attempts to fetch data and find discrepancies
 The mock API simulates real-world environmental constraints. Your script must successfully gather all data under the following conditions:
 1.  **Pagination**: The API endpoints return limited data per request. You must use the `page` query parameter and the `meta.has_next` boolean in the response to fetch all records.
 2.  **Resiliency (Retries)**: The API is unstable and will randomly return HTTP `500 Internal Server Error`. Your script *must not crash*. It must implement exponential backoff and retry the failed page requested.
-3.  **Concurrency (Performance)**: The API has a built-in 500ms latency per request. If you fetch pages sequentially, the script will take too long. You must implement asynchronous fetching (e.g., `asyncio` or ThreadPool) to fetch the Cloud and CMDB data streams concurrently. **Goal: The entire script must finish execution in under 2.5 seconds.**
+3.  **Concurrency (Performance)**: The API has a built-in 500ms latency per request. If you fetch pages sequentially, the script will take too long. You must implement asynchronous fetching (e.g., `asyncio` or ThreadPool) to fetch the Cloud and CMDB data streams concurrently. **Goal: The entire script must finish execution in under 6 seconds. Tip: Fetch all pages concurrently.**
 
 ### Part 2: Acme Corp Business Rules
 You must then modify `reconcile.py`'s parsing logic to correctly identify discrepancies based on the following rules:
